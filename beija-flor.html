@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal do Aluno Beija-Flor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ----------------------------------------------------------------- */
+        /* CSS: Estilização do Portal (Roxo, Azul e Rosa) */
+        /* ----------------------------------------------------------------- */
+        :root {
+            --cor-primaria: #8A2BE2; /* Roxo Violeta */
+            --cor-secundaria: #00BFFF; /* Azul Céu */
+            --cor-acento: #FF69B4; /* Rosa Choque */
+            --cor-fundo: #f0f4ff; /* Fundo azul claro */
+            --cor-texto: #333;
+            --cor-claro: #ffffff;
+            --cor-borda: #ddd;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* ------------------ Cabeçalho ------------------ */
+        .main-header {
+            background: linear-gradient(90deg, var(--cor-primaria), var(--cor-secundaria));
+            color: var(--cor-claro);
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-header h1 {
+            margin: 0;
+            font-size: 2.2em;
+            font-weight: 700;
+        }
+
+        .main-header p {
+            margin: 5px 0 0;
+            font-size: 1em;
+            font-style: italic;
+        }
+
+        /* ------------------ Container de Acesso/Formulários ------------------ */
+        .container {
+            max-width: 550px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: var(--cor-claro);
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+        
+        .container:not(.active) {
+            display: none; 
+        }
+
+        .container h2 {
+            color: var(--cor-primaria);
+            margin-bottom: 25px;
+            border-bottom: 3px solid var(--cor-acento);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        
+        /* Nova seção de HOME de acesso */
+        #acesso-home {
+            text-align: center;
+        }
+
+        .form-section {
+            display: none;
+            text-align: left;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        input[type="text"], input[type="password"], input[type="email"], input[type="date"], select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid var(--cor-borda);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        
+        select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000000%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-24.8%200L146.2%20185.7%2030.3%2069.4a17.6%2017.6%200%200%200-24.8%2024.8l130.4%20130.5a17.6%2017.6%200%200%200%2024.8%200l130.4-130.5a17.6%2017.6%200%200%200%200-24.8z%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: right 10px top 50%;
+            background-size: 12px auto;
+            padding-right: 30px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn.primary {
+            background-color: var(--cor-acento);
+            color: white;
+        }
+
+        .btn.secondary { /* Novo estilo para o botão secundário */
+            background-color: var(--cor-primaria);
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .toggle-link {
+            cursor: pointer;
+            color: var(--cor-primaria);
+            text-decoration: underline;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+        
+        .matricula-message {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #fff0f5; 
+            border: 1px solid var(--cor-acento);
+            border-radius: 8px;
+            color: var(--cor-acento);
+            font-weight: 600;
+            display: none;
+        }
+        
+        /* ------------------ Dashboard Layout ------------------ */
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: var(--cor-fundo);
+            display: none; 
+        }
+        
+        .dashboard-layout.active {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: var(--cor-primaria); 
+            color: white;
+            padding: 30px 0;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            box-shadow: 4px 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-item {
+            display: block;
+            padding: 15px 30px;
+            text-decoration: none;
+            color: white;
+            transition: background-color 0.3s, border-left 0.3s;
+            border-left: 5px solid transparent;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--cor-secundaria);
+            border-left: 5px solid var(--cor-acento);
+        }
+
+        .logout-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 50px;
+            width: 150px;
+            background-color: var(--cor-acento);
+            color: white;
+        }
+        
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+        }
+
+        .main-content h2 {
+            color: var(--cor-primaria);
+            border-bottom: 3px solid var(--cor-secundaria);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        /* ------------------ Seções de Conteúdo ------------------ */
+        .content-box {
+            background-color: var(--cor-claro);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .content-box.active {
+            display: block;
+        }
+
+        /* Perfil - Foto e Grid de Dados */
+        .perfil-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--cor-acento);
+        }
+
+        #perfil-foto {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%; /* Faz a imagem redonda */
+            object-fit: cover;
+            margin-right: 25px;
+            border: 4px solid var(--cor-secundaria);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        #perfil-foto:hover {
+            transform: scale(1.05);
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .data-grid p {
+            background-color: #f7f7ff;
+            padding: 10px;
+            border-left: 5px solid var(--cor-primaria);
+            border-radius: 4px;
+        }
+
+        /* Horário - Tabela */
+        .horario-table {
+            width: 100%;
+            border-collapse: separate; 
+            border-spacing: 0;
+            text-align: center;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .horario-table th, .horario-table td {
+            border: 1px solid var(--cor-borda);
+            padding: 12px;
+        }
+        .horario-table th {
+            background-color: var(--cor-secundaria);
+            color: white;
+            font-weight: 600;
+        }
+        .horario-table tr:nth-child(even) td {
+            background-color: #eaf0ff; 
+        }
+        .oficina-premium {
+            font-weight: 700;
+            color: var(--cor-acento);
+            background-color: #fff0f5 !important; 
+        }
+
+        /* Desenvolvimento Mensal - Timeline */
+        .timeline-item {
+            border-left: 4px solid var(--cor-acento);
+            padding-left: 20px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            background-color: var(--cor-acento);
+            border-radius: 50%;
+            border: 3px solid var(--cor-claro);
+        }
+        .timeline-item strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--cor-primaria);
+            font-size: 1.1em;
+        }
+
+        /* Comunicação - Avisos */
+        .aviso {
+            border: 1px solid var(--cor-secundaria);
+            background-color: #e6f7ff;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <h1>CENTRO DE RECREAÇÃO INFANTIL BEIJA-FLOR</h1>
+            <p>"Aonde a infância voa livre e colorida"</p>
+        </div>
+    </header>
+
+    <main id="auth-area" class="container active">
+        
+        <section id="acesso-home" class="form-section active">
+            <h2>Bem-vindo(a) ao Portal do Aluno</h2>
+            <p>Selecione sua forma de acesso:</p>
+            
+            <button class="btn secondary" onclick="showSection('login-form')">
+                Acessar Portal (Já tenho matrícula)
+            </button>
+            
+            <button class="btn primary" onclick="showSection('cadastro-form')">
+                Novo Cadastro (Primeiro Acesso)
+            </button>
+        </section>
+
+        <section id="cadastro-form" class="form-section">
+            <h2>Primeiro Acesso e Matrícula</h2>
+            <form id="form-cadastro" onsubmit="event.preventDefault(); cadastrar();">
+                <input type="text" id="nome-aluno" placeholder="Nome Completo do Aluno" required>
+                <input type="date" id="data-nasc" required>
+                <input type="password" id="nova-senha" placeholder="Crie uma Senha de Acesso" required>
+
+                <select id="turma" required>
+                    <option value="" disabled selected>Escolha a Turma (Determina o Plano)</option>
+                    <option value="Básico_Infantil">Turma A (Básico, 3 a 5 anos)</option>
+                    <option value="Básico_Infantojuvenil">Turma B (Básico, 6 a 8 anos)</option>
+                    <option value="Premium_Intermediária">Turma C (Premium, 6 a 8 anos)</option>
+                    <option value="Premium_Avançada">Turma D (Premium, 9 a 12 anos)</option>
+                </select>
+                <select id="periodo" required>
+                    <option value="" disabled selected>Escolha o Turno</option>
+                    <option value="Manhã">Manhã (07:00 - 12:30)</option>
+                    <option value="Tarde">Tarde (13:00 - 18:30)</option>
+                </select>
+                
+                <input type="text" id="grau-especialidade" placeholder="Grau da Especialidade (Ex: TEA Nível 1, TDAH)" required>
+                <input type="text" id="restricoes-saude" placeholder="Restrições de Saúde / Alergias" required>
+                
+                <input type="text" id="nome-responsavel" placeholder="Nome Completo do Responsável" required>
+                <input type="email" id="email-responsavel" placeholder="E-mail do Responsável" required>
+
+                <div id="msg-matricula" class="matricula-message"></div>
+
+                <button type="submit" class="btn primary">Gerar Matrícula e Cadastrar</button>
+            </form>
+            <p class="toggle-link" onclick="showHome()">Voltar para a tela de Acesso.</p>
+        </section>
+
+        <section id="login-form" class="form-section">
+            <h2>Acesso ao Portal</h2>
+            <form onsubmit="event.preventDefault(); login();">
+                <input type="text" id="login-matricula" placeholder="Número de Matrícula (Ex: BF-2025-C1)" value="BF-2025-C1" required>
+                <input type="password" id="login-senha" placeholder="Senha" value="123456" required>
+                <button type="submit" class="btn primary">Entrar</button>
+            </form>
+            <p class="toggle-link" onclick="showHome()">Voltar para a tela de Acesso.</p>
+        </section>
+    </main>
+
+    <div id="dashboard" class="dashboard-layout">
+        <aside class="sidebar">
+            <h3 id="aluno-nome-sidebar">Nome do Aluno</h3>
+            <nav>
+                <a href="#" class="nav-item active" onclick="showContent('perfil-content', this)">Meu Perfil</a>
+                <a href="#" class="nav-item" onclick="showContent('horario-content', this)">Quadro de Horários</a>
+                <a href="#" class="nav-item" onclick="showContent('desenvolvimento-content', this)">Desenvolvimento Mensal</a>
+                <a href="#" class="nav-item" onclick="showContent('comunicacao-content', this)">Comunicação e Avisos</a>
+            </nav>
+            <button class="btn logout-btn" onclick="logout()">Sair / Trocar Conta</button>
+        </aside>
+
+        <section class="main-content">
+            <h2 id="content-title">Meu Perfil</h2>
+
+            <div id="perfil-content" class="content-box active">
+                <div class="perfil-header">
+                    <img id="perfil-foto" src="https://via.placeholder.com/100/8A2BE2/FFFFFF?text=FOTO" alt="Foto do Estudante" onclick="document.getElementById('file-upload').click()">
+                    <input type="file" id="file-upload" accept="image/*" style="display:none;" onchange="previewImage(event)">
+                    <div>
+                        <p><strong>Matrícula:</strong> <span id="perfil-matricula">BF-2025-0000</span></p>
+                        <p><strong>Plano:</strong> <span id="perfil-plano">Premium</span></p>
+                        <p><strong>Turma (Idade):</strong> <span id="perfil-turma">C (6 a 8 anos)</span></p>
+                        <p><strong>Período:</strong> <span id="perfil-periodo">Tarde</span></p>
+                    </div>
+                </div>
+
+                <h3>Dados de Apoio e Família</h3>
+                <div class="data-grid">
+                    <p><strong>Grau da Especialidade:</strong> <span id="perfil-especialidade">TEA Nível 1 (Suporte Leve)</span></p>
+                    <p><strong>Restrições/Alergias:</strong> <span id="perfil-restricoes">Alergia à proteína do leite.</span></p>
+                    <p><strong>Responsável:</strong> <span id="perfil-responsavel">Fulana de Tal</span></p>
+                    <p><strong>E-mail:</strong> <span id="perfil-email">fulana@email.com</span></p>
+                </div>
+            </div>
+
+            <div id="horario-content" class="content-box">
+                <p>Confira o plano de aulas semanal de <strong id="horario-info">Turma C - Premium (6 a 8 anos)</strong>, período da tarde.</p>
+                <table class="horario-table">
+                    <thead>
+                        <tr>
+                            <th>Horário</th>
+                            <th>Segunda</th>
+                            <th>Terça</th>
+                            <th>Quarta</th>
+                            <th>Quinta</th>
+                            <th>Sexta</th>
+                        </tr>
+                    </thead>
+                    <tbody id="horario-body">
+                        </tbody>
+                </table>
+            </div>
+
+            <div id="desenvolvimento-content" class="content-box">
+                <p>Nesta área, os professores registram o desenvolvimento e as conquistas do aluno a cada mês, focando nas habilidades cognitivas, sociais e motoras.</p>
+                
+                <div id="lista-desenvolvimento">
+                    <div class="timeline-item">
+                        <strong>Relatório de Novembro/2025</strong>
+                        <p>Foco: Autonomia e Expressão Emocional.</p>
+                        <ul>
+                            <li>**Cozinha Criativa:** Participou ativamente do preparo de um lanche simples, mostrando interesse em seguir a receita.</li>
+                            <li>**Roda de Conversa:** Expressou seus sentimentos com maior clareza durante a atividade, utilizando palavras-chave para comunicar alegria e frustração.</li>
+                        </ul>
+                        <em>Por: Psicólogo e Equipe Pedagógica (01/Dez/2025)</em>
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Relatório de Outubro/2025</strong>
+                        <p>Foco: Comunicação e Interação Social.</p>
+                        <ul>
+                            <li>**Sala Sensorial:** Aumentou o tempo de permanência em 50%, utilizando o canto de calma de forma autônoma quando necessário.</li>
+                            <li>**Quadra Esportiva:** Conseguiu participar de uma atividade em grupo (círculo) por 10 minutos, mantendo contato visual com o colega.</li>
+                            <li>**Inglês/Libras:** Demonstrou progresso na memorização de 5 novos sinais/palavras relacionadas a alimentos, utilizando-os para pedir o lanche.</li>
+                        </ul>
+                        <em>Por: Psicólogo e Equipe Pedagógica (01/Nov/2025)</em>
+                    </div>
+                </div>
+            </div>
+
+            <div id="comunicacao-content" class="content-box">
+                <h3>Avisos Importantes do Centro</h3>
+                <div class="aviso">
+                    <strong>NOVO! Reunião de Pais Inclusiva</strong>
+                    <p>Lembramos que a reunião de pais será na próxima quinta-feira (05/Nov), das 19h às 20h. Tema: Estratégias de Estímulo à Autonomia.</p>
+                </div>
+                <div class="aviso">
+                    <strong>Horta Beija-Flor: Dia de Plantio!</strong>
+                    <p>Tragam roupas que possam sujar na quarta-feira. Os alunos vão plantar girassóis na nossa horta quinzenal.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        /* ----------------------------------------------------------------- */
+        /* JavaScript: Lógica do Portal */
+        /* ----------------------------------------------------------------- */
+
+        // Objeto que armazena os dados do aluno ativo (o último cadastrado ou o de demonstração)
+        let alunoAtivo = {
+            nome: "Gabriel Silva",
+            matricula: "BF-2025-C1",
+            plano: "Premium", 
+            turma: "C (6 a 8 anos)", 
+            periodo: "Tarde",
+            especialidade: "TEA Nível 1 (Suporte Leve)",
+            restricoes: "Alergia à proteína do leite.",
+            responsavel: "Fulana de Tal",
+            email: "fulana@email.com",
+            senha: "123456",
+            chave_horario: 'Premium_Intermediária' // Chave para buscar o horário correto
+        };
+
+        // Dados dos Horários por Chave de Turma (Plano + Faixa Etária)
+        const horarios = {
+            'Premium_Intermediária': [
+                { horario: "13:30 - 14:30", seg: "Sala Sensorial", ter: "Inglês (P)", qua: "Quadra Esportiva", qui: "Música", sex: "Libras (P)" },
+                { horario: "14:30 - 15:30", seg: "Brincando de Cozinha", ter: "Horta (Quinzenal)", qua: "Sala de Artes", qui: "Biblioteca", sex: "Inglês (P)" },
+                { horario: "15:30 - 16:00", seg: "Lanche/Recreação", ter: "Lanche/Recreação", qua: "Lanche/Recreação", qui: "Lanche/Recreação", sex: "Lanche/Recreação" },
+                { horario: "16:00 - 17:00", seg: "Libras (P)", ter: "Quadra Esportiva", qua: "Inglês (P)", qui: "Sala de Artes", sex: "Brincando de Cozinha" }
+            ],
+            'Básico_Infantil': [
+                { horario: "08:00 - 09:00", seg: "Música", ter: "Brincando de Cozinha", qua: "Sala Sensorial", qui: "Artes", sex: "Horta" },
+                { horario: "09:00 - 10:00", seg: "Quadra Esportiva", ter: "Contação de Histórias", qua: "Biblioteca", qui: "Música", sex: "Sala de Artes" },
+                { horario: "10:00 - 10:30", seg: "Lanche/Recreação", ter: "Lanche/Recreação", qua: "Lanche/Recreação", qui: "Lanche/Recreação", sex: "Lanche/Recreação" },
+                { horario: "10:30 - 11:30", seg: "Sala Sensorial", ter: "Quadra Esportiva", qua: "Brincando de Cozinha", qui: "Biblioteca", sex: "Música" }
+            ],
+            'Básico_Infantojuvenil': [ 
+                { horario: "13:30 - 14:30", seg: "Contação de Histórias", ter: "Artes", qua: "Quadra Esportiva", qui: "Música", sex: "Horta" },
+                { horario: "14:30 - 15:30", seg: "Brincando de Cozinha", ter: "Sala Sensorial", qua: "Biblioteca", qui: "Jogos de Tabuleiro", sex: "Artes" },
+                { horario: "15:30 - 16:00", seg: "Lanche/Recreação", ter: "Lanche/Recreação", qua: "Lanche/Recreação", qui: "Lanche/Recreação", sex: "Lanche/Recreação" },
+                { horario: "16:00 - 17:00", seg: "Biblioteca", ter: "Quadra Esportiva", qua: "Música", qui: "Sala Sensorial", sex: "Contação de Histórias" }
+            ],
+            'Premium_Avançada': [ 
+                { horario: "08:00 - 09:00", seg: "Inglês (P)", ter: "Libras (P)", qua: "Quadra Esportiva", qui: "Xadrez/Jogos de Lógica", sex: "Cozinha Criativa (P)" },
+                { horario: "09:00 - 10:00", seg: "Programação Desplugada", ter: "Debate e Notícias", qua: "Sala de Artes", qui: "Clube do Livro", sex: "Robótica (P)" },
+                { horario: "10:00 - 10:30", seg: "Lanche/Recreação", ter: "Lanche/Recreação", qua: "Lanche/Recreação", qui: "Lanche/Recreação", sex: "Lanche/Recreação" },
+                { horario: "10:30 - 11:30", seg: "Teatro/Improviso", ter: "Inglês (P)", qua: "Libras (P)", qui: "Horta Sustentável", sex: "Música Instrumental" }
+            ]
+        };
+        
+        // Função utilitária para extrair dados da turma (nome, faixa e plano)
+        function getTurmaInfo(chaveTurma) {
+            switch (chaveTurma) {
+                case 'Básico_Infantil': return { nome: 'A', faixa: '3 a 5 anos', plano: 'Básico' };
+                case 'Básico_Infantojuvenil': return { nome: 'B', faixa: '6 a 8 anos', plano: 'Básico' };
+                case 'Premium_Intermediária': return { nome: 'C', faixa: '6 a 8 anos', plano: 'Premium' };
+                case 'Premium_Avançada': return { nome: 'D', faixa: '9 a 12 anos', plano: 'Premium' };
+                default: return { nome: 'N/A', faixa: 'N/A', plano: 'Básico' };
+            }
+        }
+
+        /* --- Funções de Acesso e Navegação --- */
+        
+        /** Alterna para a tela inicial de escolha */
+        function showHome() {
+            document.querySelectorAll('.form-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.getElementById('acesso-home').classList.add('active');
+            document.getElementById('msg-matricula').style.display = 'none';
+        }
+
+        /** Alterna entre Login e Cadastro */
+        function showSection(sectionId) {
+            document.querySelectorAll('.form-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            document.getElementById('msg-matricula').style.display = 'none';
+        }
+
+        /** Simula o Cadastro e Geração de Matrícula */
+        function cadastrar() {
+            const nomeAluno = document.getElementById('nome-aluno').value;
+            const dataNascStr = document.getElementById('data-nasc').value;
+            const chaveTurma = document.getElementById('turma').value;
+            const novaSenha = document.getElementById('nova-senha').value;
+            const periodo = document.getElementById('periodo').value;
+            const especialidade = document.getElementById('grau-especialidade').value;
+            const restricoes = document.getElementById('restricoes-saude').value;
+            const nomeResponsavel = document.getElementById('nome-responsavel').value;
+            const emailResponsavel = document.getElementById('email-responsavel').value;
+            
+            if (!nomeAluno || !dataNascStr || !chaveTurma || !novaSenha || !periodo || !especialidade || !restricoes || !nomeResponsavel || !emailResponsavel) {
+                alert("Por favor, preencha todos os campos obrigatórios.");
+                return;
+            }
+
+            const infoTurma = getTurmaInfo(chaveTurma);
+
+            const hoje = new Date();
+            const numAleatorio = Math.floor(Math.random() * 900 + 100); 
+            const novoNumMatricula = `BF-${hoje.getFullYear()}-${infoTurma.nome}${numAleatorio}`;
+            
+            alunoAtivo = {
+                nome: nomeAluno,
+                matricula: novoNumMatricula,
+                plano: infoTurma.plano, 
+                turma: `${infoTurma.nome} (${infoTurma.faixa})`,
+                periodo: periodo,
+                especialidade: especialidade,
+                restricoes: restricoes,
+                responsavel: nomeResponsavel,
+                email: emailResponsavel,
+                senha: novaSenha,
+                chave_horario: chaveTurma 
+            };
+
+            const msgMatricula = document.getElementById('msg-matricula');
+            msgMatricula.innerHTML = `
+                Cadastro concluído! Sua matrícula é:<br>
+                **${novoNumMatricula}**. Use esta matrícula para login.<br>
+                Redirecionando para Login...
+            `;
+            msgMatricula.style.display = 'block';
+
+            document.getElementById('form-cadastro').reset();
+            
+            setTimeout(() => {
+                showSection('login-form');
+                document.getElementById('login-matricula').value = novoNumMatricula; 
+                document.getElementById('login-senha').value = novaSenha; 
+            }, 3000); 
+        }
+
+        /** Simula o Login */
+        function login() {
+            const matriculaInput = document.getElementById('login-matricula').value;
+            const senhaInput = document.getElementById('login-senha').value;
+            
+            if (matriculaInput === alunoAtivo.matricula && senhaInput === alunoAtivo.senha) {
+                document.getElementById('auth-area').classList.remove('active');
+                document.getElementById('dashboard').classList.add('active');
+                preencherDashboard(alunoAtivo);
+            } else {
+                alert(`Matrícula ou senha incorretas. Tente usar a matrícula e senha do último cadastro, ou o padrão: ${alunoAtivo.matricula} / ${alunoAtivo.senha}`);
+            }
+        }
+
+        /** Simula o Logout */
+        function logout() {
+            document.getElementById('dashboard').classList.remove('active');
+            document.getElementById('auth-area').classList.add('active');
+            
+            const primeiroItemMenu = document.querySelector('.sidebar .nav-item');
+            if (primeiroItemMenu) {
+                document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+                primeiroItemMenu.classList.add('active');
+            }
+            document.getElementById('perfil-content').classList.add('active');
+            document.getElementById('content-title').textContent = 'Meu Perfil';
+
+            showHome(); // Volta para a tela de escolha (Home)
+            document.getElementById('login-senha').value = '';
+            document.getElementById('login-matricula').value = alunoAtivo.matricula;
+        }
+
+        /** Preenche os dados do aluno no Dashboard */
+        function preencherDashboard(aluno) {
+            document.getElementById('aluno-nome-sidebar').textContent = aluno.nome;
+            
+            document.getElementById('perfil-matricula').textContent = aluno.matricula;
+            document.getElementById('perfil-plano').textContent = aluno.plano;
+            document.getElementById('perfil-turma').textContent = aluno.turma;
+            document.getElementById('perfil-periodo').textContent = aluno.periodo;
+            document.getElementById('perfil-especialidade').textContent = aluno.especialidade;
+            document.getElementById('perfil-restricoes').textContent = aluno.restricoes;
+            document.getElementById('perfil-responsavel').textContent = aluno.responsavel;
+            document.getElementById('perfil-email').textContent = aluno.email;
+
+            const turmaBase = aluno.chave_horario; 
+            preencherHorario(turmaBase, aluno.plano); 
+            document.getElementById('horario-info').textContent = `${aluno.turma} - ${aluno.plano} (${aluno.periodo})`;
+        }
+        
+        /** Alterna o conteúdo principal do Dashboard */
+        function showContent(contentId, navElement) {
+            document.getElementById('content-title').textContent = navElement.textContent;
+            
+            document.querySelectorAll('.content-box').forEach(box => {
+                box.classList.remove('active');
+            });
+            document.getElementById(contentId).classList.add('active');
+
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            navElement.classList.add('active');
+        }
+
+        /** Preenche o Quadro de Horários */
+        function preencherHorario(chaveHorario, plano) {
+            const tbody = document.getElementById('horario-body');
+            tbody.innerHTML = ''; 
+            
+            const dadosHorario = horarios[chaveHorario]; 
+
+            if (!dadosHorario || dadosHorario.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6">Quadro de horários não disponível para esta turma.</td></tr>';
+                return;
+            }
+
+            dadosHorario.forEach(item => {
+                const row = tbody.insertRow();
+                row.insertCell().textContent = item.horario;
+                
+                ['seg', 'ter', 'qua', 'qui', 'sex'].forEach(dia => {
+                    const celula = row.insertCell();
+                    let texto = item[dia];
+                    
+                    if (plano === 'Premium' && texto && texto.includes('(P)')) {
+                        celula.classList.add('oficina-premium');
+                        texto = texto.replace(' (P)', ''); 
+                    }
+                    celula.textContent = texto;
+                });
+            });
+        }
+        
+        /** Simula a pré-visualização da foto de perfil */
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function(){
+                const output = document.getElementById('perfil-foto');
+                output.src = reader.result;
+            };
+            if (event.target.files && event.target.files[0]) {
+                reader.readAsDataURL(event.target.files[0]);
+            }
+        }
+
+        // Inicializa o estado do portal chamando a nova função showHome()
+        document.addEventListener('DOMContentLoaded', () => {
+            showHome();
+        });
+    </script>
+</body>
+</html>
